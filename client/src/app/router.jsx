@@ -22,14 +22,14 @@ const BudgetsPage = lazy(() => import('../features/expense-tracker/pages/Budgets
 const RecurringPage = lazy(() => import('../features/expense-tracker/pages/RecurringPage'));
 const GoalsPage = lazy(() => import('../features/expense-tracker/pages/GoalsPage'));
 
-// Vehicle Log & Mileage Tracker Feature Modules
-const VehicleLogLayout = lazy(() => import('../features/vehicle-log/VehicleLogLayout'));
-const VehicleOverviewPage = lazy(() => import('../features/vehicle-log/VehicleOverviewPage'));
-const MileageTesterPage = lazy(() => import('../features/vehicle-log/MileageTesterPage'));
-const FuelLogPage = lazy(() => import('../features/vehicle-log/FuelLogPage'));
-const ServiceLogPage = lazy(() => import('../features/vehicle-log/ServiceLogPage'));
-const DocumentsPage = lazy(() => import('../features/vehicle-log/DocumentsPage'));
-const VehicleAnalyticsPage = lazy(() => import('../features/vehicle-log/VehicleAnalyticsPage'));
+// Warranty & Bill Vault Feature Modules
+const WarrantyVaultLayout = lazy(() => import('../features/warranty-vault/WarrantyVaultLayout'));
+const AssetsListPage = lazy(() => import('../features/warranty-vault/pages/AssetsListPage'));
+const ExpiringWarrantiesPage = lazy(() => import('../features/warranty-vault/pages/ExpiringWarrantiesPage'));
+const AssetValuationPage = lazy(() => import('../features/warranty-vault/pages/AssetValuationPage'));
+
+// Telegram Direct Relay Feature Module
+const TelegramRelayPage = lazy(() => import('../features/telegram-relay/TelegramRelayPage'));
 
 const PageLoader = () => (
   <div className="flex-1 flex flex-col items-center justify-center min-h-[60vh]">
@@ -72,15 +72,15 @@ export const AppRouter = () => {
             <Route path="goals" element={<GoalsPage />} />
           </Route>
 
-          {/* Tool: Vehicle Log & Mileage Tracker (Modular plug-in layout & routes) */}
-          <Route path="/tools/vehicle-log" element={<VehicleLogLayout />}>
-            <Route index element={<VehicleOverviewPage />} />
-            <Route path="mileage-tester" element={<MileageTesterPage />} />
-            <Route path="fuel" element={<FuelLogPage />} />
-            <Route path="service" element={<ServiceLogPage />} />
-            <Route path="documents" element={<DocumentsPage />} />
-            <Route path="analytics" element={<VehicleAnalyticsPage />} />
+          {/* Tool: Warranty & Bill Vault (Modular plug-in layout & routes) */}
+          <Route path="/tools/warranty-vault" element={<WarrantyVaultLayout />}>
+            <Route index element={<AssetsListPage />} />
+            <Route path="expiring" element={<ExpiringWarrantiesPage />} />
+            <Route path="analytics" element={<AssetValuationPage />} />
           </Route>
+
+          {/* Tool: Telegram Direct Relay (Zero-Storage Ephemeral Streamer) */}
+          <Route path="/tools/telegram-relay" element={<TelegramRelayPage />} />
 
           {/* Legacy redirects */}
           <Route path="/dashboard" element={<Navigate to="/tools/expense-tracker" replace />} />

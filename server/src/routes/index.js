@@ -13,7 +13,8 @@ const searchRoutes = require('./searchRoutes');
 const reportRoutes = require('./reportRoutes');
 const insightRoutes = require('./insightRoutes');
 const uploadRoutes = require('./uploadRoutes');
-const vehicleRoutes = require('./vehicleRoutes');
+const warrantyRoutes = require('./warrantyRoutes');
+const telegramRelayRoutes = require('./telegramRelayRoutes');
 
 const router = express.Router();
 
@@ -40,8 +41,11 @@ router.use('/reports', reportRoutes);
 router.use('/insights', insightRoutes);
 router.use('/uploads', uploadRoutes);
 
-// Tool: Vehicle Log & Mileage Tracker
-router.use('/vehicles', vehicleRoutes);
+// Tool: Warranty & Asset Vault
+router.use('/warranties', warrantyRoutes);
+
+// Tool: Telegram Direct Relay (Zero-Storage Ephemeral Streamer)
+router.use('/telegram-relay', telegramRelayRoutes);
 
 // Health check endpoint
 router.get('/health', (req, res) => {
