@@ -21,21 +21,12 @@ const userSchema = new mongoose.Schema(
       type: String,
       required: [true, 'Password is required'],
     },
-    telegramConfig: {
-      botTokenEncrypted: { type: String, default: '' },
-      chatId: { type: String, default: '' },
-      protectContentDefault: { type: Boolean, default: false },
-      silentDefault: { type: Boolean, default: false },
-    },
   },
   {
     timestamps: true,
     toJSON: {
       transform(doc, ret) {
         delete ret.passwordHash;
-        if (ret.telegramConfig) {
-          delete ret.telegramConfig.botTokenEncrypted;
-        }
         delete ret.__v;
         return ret;
       },

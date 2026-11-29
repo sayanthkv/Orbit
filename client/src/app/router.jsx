@@ -28,9 +28,6 @@ const AssetsListPage = lazy(() => import('../features/warranty-vault/pages/Asset
 const ExpiringWarrantiesPage = lazy(() => import('../features/warranty-vault/pages/ExpiringWarrantiesPage'));
 const AssetValuationPage = lazy(() => import('../features/warranty-vault/pages/AssetValuationPage'));
 
-// Telegram Direct Relay Feature Module
-const TelegramRelayPage = lazy(() => import('../features/telegram-relay/TelegramRelayPage'));
-
 const PageLoader = () => (
   <div className="flex-1 flex flex-col items-center justify-center min-h-[60vh]">
     <div className="loader loader-lg" role="status" aria-label="Loading page" />
@@ -78,9 +75,6 @@ export const AppRouter = () => {
             <Route path="expiring" element={<ExpiringWarrantiesPage />} />
             <Route path="analytics" element={<AssetValuationPage />} />
           </Route>
-
-          {/* Tool: Telegram Direct Relay (Zero-Storage Ephemeral Streamer) */}
-          <Route path="/tools/telegram-relay" element={<TelegramRelayPage />} />
 
           {/* Legacy redirects */}
           <Route path="/dashboard" element={<Navigate to="/tools/expense-tracker" replace />} />

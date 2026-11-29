@@ -14,7 +14,6 @@ const reportRoutes = require('./reportRoutes');
 const insightRoutes = require('./insightRoutes');
 const uploadRoutes = require('./uploadRoutes');
 const warrantyRoutes = require('./warrantyRoutes');
-const telegramRelayRoutes = require('./telegramRelayRoutes');
 
 const router = express.Router();
 
@@ -43,9 +42,6 @@ router.use('/uploads', uploadRoutes);
 
 // Tool: Warranty & Asset Vault
 router.use('/warranties', warrantyRoutes);
-
-// Tool: Telegram Direct Relay (Zero-Storage Ephemeral Streamer)
-router.use('/telegram-relay', telegramRelayRoutes);
 
 // Health check endpoint
 router.get('/health', (req, res) => {

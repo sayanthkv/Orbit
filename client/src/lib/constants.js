@@ -58,16 +58,6 @@ export const ORBIT_TOOLS = [
     badge: 'Active Tool',
   },
   {
-    id: 'telegram-relay',
-    name: 'Telegram Direct Relay',
-    tagline: 'Direct-to-Telegram zero-storage media and document dispatcher.',
-    path: '/tools/telegram-relay',
-    icon: 'Send',
-    gradient: 'from-blue-600 to-indigo-500',
-    status: 'active',
-    badge: 'Active Tool',
-  },
-  {
     id: 'reminders',
     name: 'Smart Reminders',
     tagline: 'Bill payment alerts and scheduled recurring tasks.',
