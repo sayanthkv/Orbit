@@ -1,5 +1,8 @@
 import React from 'react';
 
+/**
+ * Reusable glassmorphic card container with optional header title, subtitle, and action slot.
+ */
 export const Card = ({
   children,
   className = '',
