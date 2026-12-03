@@ -5,6 +5,9 @@
 
 /**
  * Calculates warranty expiration date from a start date and period in months.
+ * @param {Date|string|number} startDate - Warranty coverage start date.
+ * @param {number} periodMonths - Coverage duration in months.
+ * @returns {Date|null} Computed expiration date, or null if startDate is invalid.
  */
 function calculateWarrantyExpiry(startDate, periodMonths) {
   if (!startDate) return null;
