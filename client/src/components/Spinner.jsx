@@ -14,6 +14,7 @@ export const Spinner = ({ size = 'md', variant = 'orbit', className = '' }) => {
       <div
         className={`loader ${sizeClasses[size] || 'loader-md'} ${className}`}
         role="status"
+        aria-live="polite"
         aria-label="Loading"
       />
     );
