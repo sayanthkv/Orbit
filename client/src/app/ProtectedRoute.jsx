@@ -3,6 +3,9 @@ import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from './AuthContext';
 import OrbitLoader from '../components/OrbitLoader';
 
+/**
+ * Route guard that ensures the user is authenticated before rendering protected routes.
+ */
 export const ProtectedRoute = ({ children }) => {
   const { isAuthenticated, loading } = useAuth();
   const location = useLocation();
