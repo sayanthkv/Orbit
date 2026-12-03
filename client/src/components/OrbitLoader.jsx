@@ -13,7 +13,10 @@ export const OrbitLoader = ({
   };
 
   return (
-    <div className={`flex flex-col items-center justify-center gap-2.5 ${className}`}>
+    <div
+      className={`flex flex-col items-center justify-center gap-2.5 ${className}`}
+      aria-live="polite"
+    >
       <div
         className={`loader ${sizeClasses[size] || 'loader-md'}`}
         role="status"
