@@ -11,6 +11,8 @@ export const EmptyState = ({
 }) => {
   return (
     <div
+      role="region"
+      aria-label={title}
       className={`flex flex-col items-center justify-center p-8 sm:p-12 text-center rounded-2xl border border-dashed border-zinc-300 dark:border-white/15 bg-zinc-50/50 dark:bg-white/[0.02] ${className}`}
     >
       {Icon && (
