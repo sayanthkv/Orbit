@@ -22,6 +22,11 @@ describe('Product & Warranty Vault Calculation Engine Tests', () => {
       assert.strictEqual(expiry.getFullYear(), 2027);
       assert.strictEqual(expiry.getMonth(), 4); // May
     });
+
+    it('should return null when startDate is missing or invalid', () => {
+      assert.strictEqual(calculateWarrantyExpiry(null, 12), null);
+      assert.strictEqual(calculateWarrantyExpiry('invalid-date', 12), null);
+    });
   });
 
   describe('Warranty Status & Remaining Days Calculation', () => {
