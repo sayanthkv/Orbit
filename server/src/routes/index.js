@@ -45,7 +45,11 @@ router.use('/warranties', warrantyRoutes);
 
 // Health check endpoint
 router.get('/health', (req, res) => {
-  res.status(200).json({ status: 'ok', timestamp: new Date().toISOString() });
+  res.status(200).json({
+    status: 'ok',
+    uptime: Math.floor(process.uptime()),
+    timestamp: new Date().toISOString(),
+  });
 });
 
 module.exports = router;
