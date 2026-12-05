@@ -3,6 +3,9 @@ import Modal from './Modal';
 import Button from './Button';
 import { AlertTriangle } from 'lucide-react';
 
+/**
+ * Reusable confirmation modal for destructive or irreversible user actions.
+ */
 export const ConfirmDialog = ({
   isOpen,
   onClose,
