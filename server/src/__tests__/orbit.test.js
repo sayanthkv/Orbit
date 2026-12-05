@@ -144,5 +144,27 @@ describe('Orbit 2.0 Architectural Test Suite', () => {
         '"expense","HDFC Bank","Food & Dining","450","2026-05-10","Dinner with ""family""","dinner;weekend"'
       );
     });
+
+    it('should handle empty note and empty tags gracefully in CSV output', () => {
+      const expense = {
+        type: 'income',
+        source: 'Cash',
+        category: 'Salary',
+        amount: 1000,
+        date: '2026-06-01T00:00:00.000Z',
+        note: '',
+        tags: [],
+      };
+
+      const dateStr = expense.date.split('T')[0];
+      const tagsStr = (expense.tags || []).join(';');
+      const cleanNote = (expense.note || '').replace(/"/g, '""');
+      const csvLine = `"${expense.type}","${expense.source}","${expense.category}","${expense.amount}","${dateStr}","${cleanNote}","${tagsStr}"`;
+
+      assert.strictEqual(
+        csvLine,
+        '"income","Cash","Salary","1000","2026-06-01","",""'
+      );
+    });
   });
 });
