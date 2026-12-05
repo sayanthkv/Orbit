@@ -14,7 +14,7 @@ export const Table = ({
           <thead>
             <tr className="border-b border-zinc-200/80 dark:border-white/8 bg-zinc-50 dark:bg-[#18181e] text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
               {headers.map((h, idx) => (
-                <th key={idx} className="px-4 py-3">
+                <th key={idx} scope="col" className="px-4 py-3">
                   {h}
                 </th>
               ))}
