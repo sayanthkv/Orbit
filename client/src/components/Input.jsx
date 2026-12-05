@@ -40,6 +40,7 @@ export const Input = forwardRef(
             id={inputId}
             type={type}
             required={required}
+            aria-invalid={Boolean(error)}
             className={`w-full bg-white dark:bg-[#121216] text-zinc-900 dark:text-white border text-sm rounded-xl px-3.5 py-2.5 transition-all outline-none placeholder:text-zinc-400 dark:placeholder:text-zinc-600 ${
               Icon ? 'pl-10' : ''
             } ${
