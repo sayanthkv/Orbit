@@ -1,6 +1,9 @@
 import React from 'react';
 import Spinner from './Spinner';
 
+/**
+ * Primary interactive button component with variant, size, icon, and loading state support.
+ */
 export const Button = ({
   children,
   type = 'button',
