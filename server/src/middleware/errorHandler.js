@@ -1,3 +1,6 @@
+/**
+ * Centralized Express error-handling middleware for Mongoose and application errors.
+ */
 const errorHandler = (err, req, res, next) => {
   let statusCode = res.statusCode === 200 ? 500 : res.statusCode;
   let message = err.message || 'Internal Server Error';
