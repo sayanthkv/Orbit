@@ -41,6 +41,7 @@ export const Modal = ({
           className="fixed inset-0 z-[999999] flex items-end sm:items-center justify-center p-0 sm:p-4 md:p-6"
           role="dialog"
           aria-modal="true"
+          aria-label={title || 'Dialog'}
         >
           {/* Backdrop */}
           <motion.div
