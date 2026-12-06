@@ -1,6 +1,9 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 
+/**
+ * Scroll-linked parallax wrapper using Framer Motion useScroll and useTransform.
+ */
 export const ParallaxSection = ({
   children,
   offset = 24,
