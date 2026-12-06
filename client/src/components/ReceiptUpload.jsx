@@ -3,6 +3,9 @@ import api from '../lib/api';
 import { Upload, X, FileText, CheckCircle, AlertCircle } from 'lucide-react';
 import Spinner from './Spinner';
 
+/**
+ * File uploader for receipt/bill attachments (JPG, PNG, WEBP, PDF up to 5 MB).
+ */
 export const ReceiptUpload = ({ value, onChange, disabled = false }) => {
   const [isSupported, setIsSupported] = useState(true);
   const [isUploading, setIsUploading] = useState(false);
