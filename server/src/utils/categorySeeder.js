@@ -23,6 +23,10 @@ const DEFAULT_EXPENSE_CATEGORIES = [
   { name: 'Other', color: '#71717a', icon: 'MoreHorizontal' },
 ];
 
+/**
+ * Seeds default income and expense categories for a newly registered user if none exist.
+ * @param {string|import('mongoose').Types.ObjectId} userId - Newly created user ID.
+ */
 const seedDefaultCategories = async (userId) => {
   const existing = await Category.find({ user: userId });
   if (existing.length > 0) return;
