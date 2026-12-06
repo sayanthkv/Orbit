@@ -1,4 +1,9 @@
-// Indian number formatting with INR symbol
+/**
+ * Formats a numeric amount using Indian numbering system with optional INR symbol.
+ * @param {number|string} amount - Amount to format.
+ * @param {{showSymbol?: boolean, decimalPlaces?: number}} [options] - Formatting options.
+ * @returns {string} Formatted currency string.
+ */
 export const formatCurrency = (amount, options = {}) => {
   const num = Number(amount) || 0;
   const { showSymbol = true, decimalPlaces = 2 } = options;
