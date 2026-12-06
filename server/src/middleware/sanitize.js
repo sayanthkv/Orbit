@@ -27,6 +27,9 @@ const sanitizeObject = (obj) => {
   return clean;
 };
 
+/**
+ * Express middleware that strips NoSQL operator keys ($ and .) from request body, query, and params.
+ */
 const sanitize = (req, res, next) => {
   if (req.body) req.body = sanitizeObject(req.body);
   if (req.query) req.query = sanitizeObject(req.query);
