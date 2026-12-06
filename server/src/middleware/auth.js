@@ -1,6 +1,9 @@
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 
+/**
+ * Express middleware that verifies the JWT from cookie or Authorization header and attaches req.user.
+ */
 const protect = async (req, res, next) => {
   try {
     let token = null;
