@@ -5,7 +5,9 @@ const CashTransaction = require('../models/CashTransaction');
 const Budget = require('../models/Budget');
 const { computeAllAccountsWithBalances, computeCashBalance } = require('../utils/balanceHelper');
 
-// GET /api/summary - Dashboard data with cards, charts, budgets, and recent transactions
+/**
+ * GET /api/summary - Returns monthly dashboard summary including accounts, cash, budgets, and recent transactions.
+ */
 const getSummary = async (req, res, next) => {
   try {
     const { month, year } = req.query;
