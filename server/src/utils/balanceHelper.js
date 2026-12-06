@@ -6,7 +6,11 @@ const Account = require('../models/Account');
 const CashProfile = require('../models/CashProfile');
 
 /**
- * Compute balance for a single account including income, expense, and transfers
+ * Compute balance for a single account including income, expense, and transfers.
+ * @param {string|mongoose.Types.ObjectId} userId - Owner user ID.
+ * @param {string|mongoose.Types.ObjectId} accountId - Bank account ID.
+ * @param {number} [openingBalance=0] - Initial opening balance.
+ * @returns {Promise<{currentBalance: number, totalIncome: number, totalExpense: number, transfersIn: number, transfersOut: number}>}
  */
 const computeAccountBalance = async (userId, accountId, openingBalance = 0) => {
   const uId = new mongoose.Types.ObjectId(userId);
