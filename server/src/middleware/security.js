@@ -1,5 +1,8 @@
 const rateLimit = require('express-rate-limit');
 
+/**
+ * General API rate limiter (1000 requests per 15-minute window).
+ */
 const generalLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 1000,
