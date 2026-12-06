@@ -1,6 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { formatCurrency } from '../lib/formatters';
 
+/**
+ * Smoothly animates currency values using requestAnimationFrame with reduced-motion support.
+ */
 export const AnimatedCounter = ({ value, duration = 0.6, className = '' }) => {
   const [displayValue, setDisplayValue] = useState(value);
 
