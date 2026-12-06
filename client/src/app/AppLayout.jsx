@@ -11,6 +11,9 @@ import OfflineBanner from '../components/pwa/OfflineBanner';
 import InstallPrompt from '../components/pwa/InstallPrompt';
 import ReloadPrompt from '../components/pwa/ReloadPrompt';
 
+/**
+ * Main authenticated shell layout with top navigation, theme toggle, search, and report modals.
+ */
 export const AppLayout = () => {
   const { user, logout } = useAuth();
   const { isDark, toggleTheme } = useTheme();
