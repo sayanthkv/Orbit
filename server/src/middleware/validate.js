@@ -1,3 +1,6 @@
+/**
+ * Express middleware factory that validates req.body against a Zod schema.
+ */
 const validate = (schema) => (req, res, next) => {
   try {
     const parsed = schema.parse(req.body);
