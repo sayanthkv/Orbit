@@ -4,6 +4,9 @@ import { useToast } from '../components/Toast';
 
 const AuthContext = createContext(null);
 
+/**
+ * Context provider managing user session state, authentication checks, and login/logout flows.
+ */
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
