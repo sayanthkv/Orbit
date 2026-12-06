@@ -4,7 +4,9 @@ const crypto = require('crypto');
 const BASE32_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
 
 /**
- * Encodes a buffer or string into a Base32 string
+ * Encodes a buffer or string into an RFC 4648 Base32 string.
+ * @param {Buffer|Uint8Array} buffer - Input bytes to encode.
+ * @returns {string} Base32-encoded string.
  */
 function base32Encode(buffer) {
   let bits = 0;
