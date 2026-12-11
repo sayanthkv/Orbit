@@ -12,6 +12,7 @@ import CategoryModal from '../../../components/CategoryModal';
 import MonthlyReportModal from '../../../components/MonthlyReportModal';
 import ParallaxSection from '../../../components/parallax/ParallaxSection';
 import ParallaxCard from '../../../components/parallax/ParallaxCard';
+import UpcomingBillsWidget from '../../bills/components/UpcomingBillsWidget';
 import { useToast } from '../../../components/Toast';
 import { useNetworkStatus } from '../../../hooks/useNetworkStatus';
 import {
@@ -546,6 +547,9 @@ export const DashboardPage = () => {
           </div>
         </ParallaxSection>
       )}
+
+      {/* Upcoming Utility Bills Widget (Module 3) */}
+      <UpcomingBillsWidget />
 
       {/* Visual Charts Parallax Section */}
       <ParallaxSection offset={36} speed={0.15} className="grid grid-cols-1 lg:grid-cols-12 gap-5">

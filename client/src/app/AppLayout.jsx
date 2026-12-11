@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Outlet, Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from './AuthContext';
 import { useTheme } from './ThemeContext';
-import { Sun, Moon, LogOut, LayoutGrid, ChevronLeft, Search, FileDown } from 'lucide-react';
+import { Sun, Moon, LogOut, LayoutGrid, ChevronLeft, Search, FileDown, Receipt } from 'lucide-react';
 import GlobalSearchModal from '../components/GlobalSearchModal';
 import MonthlyReportModal from '../components/MonthlyReportModal';
 import ScrollProgressIndicator from '../components/parallax/ScrollProgressIndicator';
@@ -97,8 +97,21 @@ export const AppLayout = () => {
           </button>
         </div>
 
-        {/* User Menu & Controls */}
+          {/* User Menu & Controls */}
         <div className="flex items-center gap-1.5 sm:gap-2">
+          {/* Direct Bills & Dues Link */}
+          <Link
+            to="/bills"
+            className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold transition-colors ${
+              location.pathname === '/bills'
+                ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400'
+                : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/5'
+            }`}
+            title="Bills & Dues Tracker"
+          >
+            <Receipt className="w-4 h-4" />
+            <span className="hidden sm:inline">Bills</span>
+          </Link>
           {/* Mobile Search Icon */}
           <button
             type="button"

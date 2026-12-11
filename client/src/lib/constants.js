@@ -58,6 +58,16 @@ export const ORBIT_TOOLS = [
     badge: 'Active Tool',
   },
   {
+    id: 'bills',
+    name: 'Bills & Dues Tracker',
+    tagline: 'Track KSEB, Kerala Water, IOAGPL gas, and recurring utility dues.',
+    path: '/bills',
+    icon: 'Receipt',
+    gradient: 'from-amber-500 to-orange-500',
+    status: 'active',
+    badge: 'Active Tool',
+  },
+  {
     id: 'reminders',
     name: 'Smart Reminders',
     tagline: 'Bill payment alerts and scheduled recurring tasks.',

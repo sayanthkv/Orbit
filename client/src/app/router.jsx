@@ -28,6 +28,9 @@ const AssetsListPage = lazy(() => import('../features/warranty-vault/pages/Asset
 const ExpiringWarrantiesPage = lazy(() => import('../features/warranty-vault/pages/ExpiringWarrantiesPage'));
 const AssetValuationPage = lazy(() => import('../features/warranty-vault/pages/AssetValuationPage'));
 
+// Bills & Dues Tracker Module
+const BillsPage = lazy(() => import('../features/bills/pages/BillsPage'));
+
 const PageLoader = () => (
   <div className="flex-1 flex flex-col items-center justify-center min-h-[60vh]">
     <div className="loader loader-lg" role="status" aria-label="Loading page" />
@@ -75,6 +78,9 @@ export const AppRouter = () => {
             <Route path="expiring" element={<ExpiringWarrantiesPage />} />
             <Route path="analytics" element={<AssetValuationPage />} />
           </Route>
+
+          {/* Tool: Bills & Dues Tracker */}
+          <Route path="/bills" element={<BillsPage />} />
 
           {/* Legacy redirects */}
           <Route path="/dashboard" element={<Navigate to="/tools/expense-tracker" replace />} />
