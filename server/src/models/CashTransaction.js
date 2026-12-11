@@ -53,6 +53,11 @@ const cashTransactionSchema = new mongoose.Schema(
       ref: 'RecurringRule',
       default: null,
     },
+    billId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Bill',
+      default: null,
+    },
   },
   {
     timestamps: true,
