@@ -15,6 +15,7 @@ const sanitize = require('./middleware/sanitize');
 const { generalLimiter } = require('./middleware/security');
 const apiRoutes = require('./routes');
 const { processRecurringRules } = require('./services/recurringService');
+const { recalculateBillStatuses } = require('./services/billStatusService');
 
 const app = express();
 
@@ -70,11 +71,24 @@ if (process.env.NODE_ENV !== 'test') {
       console.error('Failed to run initial recurring transactions catch-up:', err.message);
     });
 
+    // Catch-up bill due statuses on startup
+    recalculateBillStatuses().catch((err) => {
+      console.error('Failed to run initial bill status recalculation:', err.message);
+    });
+
     // Schedule daily recurring transactions runner at midnight
     cron.schedule('0 0 * * *', () => {
       console.log('⏰ Running daily recurring transactions scheduler...');
       processRecurringRules().catch((err) => {
         console.error('Cron recurring runner error:', err.message);
+      });
+    });
+
+    // Schedule daily bill status recalculation (00:05 daily)
+    cron.schedule('5 0 * * *', () => {
+      console.log('⏰ Running daily bill status recalculation...');
+      recalculateBillStatuses().catch((err) => {
+        console.error('Cron bill status runner error:', err.message);
       });
     });
 
