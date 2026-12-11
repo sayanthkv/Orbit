@@ -14,6 +14,7 @@ const reportRoutes = require('./reportRoutes');
 const insightRoutes = require('./insightRoutes');
 const uploadRoutes = require('./uploadRoutes');
 const warrantyRoutes = require('./warrantyRoutes');
+const billRoutes = require('./billRoutes');
 
 const router = express.Router();
 
@@ -42,6 +43,9 @@ router.use('/uploads', uploadRoutes);
 
 // Tool: Warranty & Asset Vault
 router.use('/warranties', warrantyRoutes);
+
+// Tool: Bills & Dues Tracker
+router.use('/bills', billRoutes);
 
 // Health check endpoint
 router.get('/health', (req, res) => {
